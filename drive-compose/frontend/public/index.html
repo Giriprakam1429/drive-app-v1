@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Drive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="auth" class="card" hidden>
+    <h1><span class="logo"></span> My Drive</h1>
+    <h2 id="authTitle">Log in</h2>
+    <form id="authForm">
+      <label>Mail id <input id="email" type="email" required autocomplete="username"></label>
+      <label>Password <input id="password" type="password" required autocomplete="current-password"></label>
+      <ul id="rules" hidden></ul>
+      <p class="error" id="authError" role="alert"></p>
+      <button class="primary" id="authButton">Log in</button>
+    </form>
+    <p><span id="switchText">Don't have an account?</span> <button class="link" id="switch">Create account</button></p>
+  </section>
+
+  <section id="drive" hidden>
+    <header>
+      <strong><span class="logo"></span> My Drive</strong>
+      <input id="search" type="search" placeholder="Search in Drive" aria-label="Search files">
+      <span id="who"></span>
+      <button id="logout">Log out</button>
+    </header>
+    <main id="dropzone">
+      <div class="toolbar">
+        <label class="primary upload">+ Upload<input id="file" type="file" multiple></label>
+        <span id="status" role="status">or drag files here</span>
+      </div>
+      <table>
+        <thead><tr><th>Name</th><th>Size</th><th>Uploaded</th><th></th></tr></thead>
+        <tbody id="list"></tbody>
+      </table>
+      <p id="empty" hidden>No files yet.</p>
+    </main>
+  </section>
+
+  <dialog id="dialog">
+    <h2>Verify to download</h2>
+    <p id="fileName"></p>
+    <form id="step1">
+      <label>Mail id <input id="dEmail" type="email" required></label>
+      <label>Password <input id="dPassword" type="password" required></label>
+      <button class="primary">Continue</button>
+    </form>
+    <form id="step2" hidden>
+      <label>6-digit OTP from your mail
+        <input id="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label>
+      <button class="primary">Verify and download</button>
+      <button type="button" class="link" id="again">Start again</button>
+    </form>
+    <p class="error" id="dError" role="alert"></p>
+    <button id="close">Close</button>
+  </dialog>
+
+  <script src="rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
